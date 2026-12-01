@@ -1,0 +1,19 @@
+# Use Compose-generated names so this launcher can coexist with the original project's containers.
+services:
+  mysql:
+    container_name: !reset null
+  nacos:
+    container_name: !reset null
+  redis:
+    container_name: !reset null
+    # The local Redis service can already be listening on the default host port.
+    ports: !override
+      - "127.0.0.1:16379:6379"
+  minio:
+    container_name: !reset null
+  rocketmq-namesrv:
+    container_name: !reset null
+  rocketmq-broker:
+    container_name: !reset null
+  rocketmq-init:
+    container_name: !reset null
