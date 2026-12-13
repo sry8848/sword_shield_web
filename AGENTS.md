@@ -14,6 +14,10 @@
 
 - [前端骨架](xihu-jian-frontend/)及其[规范文档](xihu-jian-frontend/docs/)用于查阅前端工程结构和开发规范。
 
+- 微服务参考源码：学成在线（`D:/xuecheng-plus`）。
+
+- 微服务参考源码：mall-swarm（`D:/mall-swarm`）。
+
 - 特别注意：
   正确理解
   
