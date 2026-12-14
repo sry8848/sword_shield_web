@@ -1,5 +1,7 @@
 # 11 待确认事项与契约差异
 
+> 本文中的接口路径、响应格式和实现进度属于历史骨架。增强版以独立仓库的[浏览器契约](https://github.com/Hanako-777/sword-shield-web/blob/main/openapi/openapi.yaml)和[网关内部契约](https://github.com/Hanako-777/sword-shield-web/blob/main/openapi/internal.yaml)为准。
+
 下表记录整理时发现的未决问题。旧 v0.2 文档编号对应整理前的版本（Git 提交 `0756c0b`）。[资料权威边界](../README.md#资料的权威边界)说明确认后应更新哪份资料。
 
 ## 待确认事项

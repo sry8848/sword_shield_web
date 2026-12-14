@@ -1,5 +1,7 @@
 # 西湖论剑·大会门户 MVP 1.0 接口总览
 
+> 本文中的接口路径、响应格式和实现进度属于历史骨架。增强版以独立仓库的[浏览器契约](https://github.com/Hanako-777/sword-shield-web/blob/main/openapi/openapi.yaml)和[网关内部契约](https://github.com/Hanako-777/sword-shield-web/blob/main/openapi/internal.yaml)为准。
+
 > 状态：Draft 0.1.0。本文与 `openapi/openapi.yaml` 配套使用，供前后端评审和 Apifox 导入。当前不依据现有后端代码，所有未确认业务决策见 [14-待确认事项](14-待确认事项.md)。
 
 ## 1. MVP 范围

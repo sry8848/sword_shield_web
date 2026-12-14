@@ -35,7 +35,7 @@
 
 - [项目文档](docs/)存放项目整体规范和相关资料。
 
-- [OpenAPI 接口文档](xihu-jian-frontend/openapi/)用于查阅前后端接口契约。
+- 增强版自行维护[浏览器契约](https://github.com/Hanako-777/sword-shield-web/blob/main/openapi/openapi.yaml)和[网关内部契约](https://github.com/Hanako-777/sword-shield-web/blob/main/openapi/internal.yaml)。[骨架 OpenAPI](xihu-jian-frontend/openapi/)仅供历史对照。
 
 - [MVP 范围](docs/mvp.md)记录初步制定的 MVP。
   
