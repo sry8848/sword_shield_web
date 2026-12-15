@@ -1,8 +1,18 @@
 # 项目背景与资料索引
 
-本项目用于完成西湖论剑数字安全大会活动平台课程设计。仓库内保留了同一赛题的往届示例项目，本次课设计划基于现有前后端骨架整体重构。
+本项目用于完成西湖论剑数字安全大会活动平台课程设计。仓库内保留了同一赛题的往届示例项目，当前基于参考项目增强版重构，前后端骨架提供工程规范参考。
 
 赛题原文指定 SQL Server，本次课设对数据库选型不作 SQL Server 要求。
+
+## 当前项目索引
+
+- [参考项目增强版](参考项目增强版/sword_shield_web/)是独立开发仓库。前端在 `sword-shield-web-ui/`，网关在 `sword-shield-gateway/`，认证服务在 `sword-shield-identity/`，后端公共代码在 `sword-shield-common/`。
+- 增强版自行维护[浏览器契约](https://github.com/Hanako-777/sword-shield-web/blob/main/openapi/openapi.yaml)和[网关内部契约](https://github.com/Hanako-777/sword-shield-web/blob/main/openapi/internal.yaml)。[骨架 OpenAPI](xihu-jian-frontend/openapi/)仅供历史对照。
+- 登录鉴权见[设计笔记](docs/设计/登录设计/登录鉴权设计_2026-12-13_22-59.md)和[开发计划](docs/需求/登录与会话模块/登录鉴权开发计划_2026-12-13_22-19.md)。
+
+## 接口设计原则
+
+需求设计阶段以业务需求为依据，结合现有接口和代码进行分析。接口设计确认后，以更新后的 OpenAPI 作为前后端交互的唯一契约。开发过程中发现设计问题时，先修正契约，再同步实现。
 
 ## 资料索引
 
@@ -34,8 +44,6 @@
   我们之前犯了这个错误，因此，骨架的代码不应该认为他是合理的，应该将统一维护规范文档作为唯一参考
 
 - [项目文档](docs/)存放项目整体规范和相关资料。
-
-- 增强版自行维护[浏览器契约](https://github.com/Hanako-777/sword-shield-web/blob/main/openapi/openapi.yaml)和[网关内部契约](https://github.com/Hanako-777/sword-shield-web/blob/main/openapi/internal.yaml)。[骨架 OpenAPI](xihu-jian-frontend/openapi/)仅供历史对照。
 
 - [MVP 范围](docs/mvp.md)记录初步制定的 MVP。
   
