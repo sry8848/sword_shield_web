@@ -1,5 +1,7 @@
 # sword-shield-web
 
+这是往届示例项目。此目录的 Compose 和 `logstash/` 记录历史配置，当前课设的启动与部署以[后端规范](../xihu-backend-complete-scaffold-v0.2/xihu-backend-blueprint/README.md)为准。
+
 基于 Java 17 的 Spring Boot 3.2 微服务套件，配合 Vue 3 + Vite 前端。服务通过 Spring Cloud Gateway 暴露，依赖 MySQL、Redis、MinIO，并使用 Nacos 进行注册发现（网关通过 `lb://` 路由到各服务）。
 
 ## 模块与端口

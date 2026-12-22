@@ -1,0 +1,13 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Portal (dev)" type="js.buildTools.npm">
+    <package-json value="$PROJECT_DIR$/../../../xihu-jian-frontend/package.json" />
+    <command value="run" />
+    <scripts>
+      <script value="dev:portal" />
+    </scripts>
+    <node-interpreter value="D:/NVM/nvm/v24.18.0/node.exe" />
+    <package-manager value="D:/NVM/nvm/v24.18.0/pnpm.cmd" />
+    <envs />
+    <method v="2" />
+  </configuration>
+</component>

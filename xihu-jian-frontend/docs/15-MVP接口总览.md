@@ -88,7 +88,7 @@
 | 后台与权限 | GET | `/admin/users` | 后台账号列表 | 是 |
 | 后台与权限 | GET | `/admin/users/{userId}` | 后台账号详情 | 是 |
 | 后台与权限 | PUT | `/admin/users/{userId}/roles` | 替换账号角色集合 | 是 |
-| 后台与权限 | GET、PUT | `/admin/users/{userId}/check-in-events` | 查看、整体替换核验员场次授权 | 是 |
+| 后台与权限 | GET、PUT | `/admin/users/{userId}/check-in-events` | 核验员场次授权草案，待 D12 确认 | 是 |
 | 后台与权限 | GET | `/admin/roles` | 内置角色列表 | 是 |
 | 后台与权限 | GET | `/admin/permissions` | 权限字典 | 是 |
 
@@ -109,7 +109,7 @@
 | B03 活动管理 | `/admin/events` 及发布/下线动作 |
 | B04 报名管理 | `/admin/registrations` |
 | B05 现场核验 | `/admin/check-ins` |
-| B27 运营账号与权限 | `/admin/users`、`/admin/users/{userId}/check-in-events`、`/admin/roles`、`/admin/permissions` |
+| B27 运营账号与权限 | `/admin/users`、`/admin/roles`、`/admin/permissions`。场次授权接口待 D12 确认。 |
 | B21 报名与参与报表 | `/admin/statistics/overview`、`/admin/statistics/events` |
 
 ## 5. 当前设计边界

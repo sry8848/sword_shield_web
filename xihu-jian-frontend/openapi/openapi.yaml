@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: 西湖论剑·大会门户 MVP API
   version: 0.1.0-draft
-  description: MVP 1.0 第一版接口契约草案。范围：大会门户、普通报名、现场核验、基础运营、基础 RBAC、报名与到场统计。本文件先用于 Apifox 导入和需求评审；所有标注为待确认的业务决策均不得视为已验收需求。
+  description: MVP 1.0 第一版接口契约草案。范围：大会门户、普通报名、现场核验、基础运营、基础 RBAC、报名与到场统计。本文件先用于 Apifox 导入和需求评审；所有标注为待确认的业务决策均不得视为已验收需求。业务资源 ID 统一为标准小写、带连字符的 UUIDv7 字符串。
 servers:
 - url: http://localhost:8080/api/v1
   description: 本地开发环境占位地址，实际后端端口及网关前缀待确认
@@ -22,7 +22,7 @@ tags:
 - name: 数据统计
   description: 报名人数、到场人数和基础场次统计
 - name: 后台与权限
-  description: 后台账号、内置角色、权限字典、角色及核验场次分配
+  description: 后台账号、内置角色、权限字典、角色分配及核验场次授权草案
 paths:
   /auth/register:
     post:
@@ -55,7 +55,7 @@ paths:
                   tokenType: Bearer
                   expiresIn: 600
                   user:
-                    id: user-001
+                    id: 01935f3a-7b2c-7abc-8def-000000000011
                     maskedPhone: 138****0000
                 traceId: trace-example-001
                 timestamp: '2026-11-06T14:00:00+08:00'
@@ -780,7 +780,7 @@ paths:
         required: false
         description: 按会场筛选
         schema:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
       security: []
   /public/events/{eventId}:
     get:
@@ -836,7 +836,7 @@ paths:
         required: true
         description: 场次 ID
         schema:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
       security: []
   /public/speakers:
     get:
@@ -915,7 +915,7 @@ paths:
         required: false
         description: 筛选参与指定场次的嘉宾
         schema:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
       security: []
   /public/speakers/{speakerId}:
     get:
@@ -971,7 +971,7 @@ paths:
         required: true
         description: 嘉宾 ID
         schema:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
       security: []
   /public/venues:
     get:
@@ -1094,7 +1094,7 @@ paths:
         required: true
         description: 会场 ID
         schema:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
       security: []
   /events/{eventId}/registrations:
     post:
@@ -1120,8 +1120,8 @@ paths:
                 code: SUCCESS
                 message: 操作成功
                 data:
-                  id: registration-001
-                  eventId: event-1001
+                  id: 01935f3a-7b2c-7abc-8def-000000000021
+                  eventId: 01935f3a-7b2c-7abc-8def-000000000031
                   eventTitle: 人工智能与网络安全论坛
                   status: REGISTERED
                   registeredAt: '2026-11-06T14:00:00+08:00'
@@ -1233,7 +1233,7 @@ paths:
         required: true
         description: 场次 ID
         schema:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
       requestBody:
         required: true
         content:
@@ -1398,7 +1398,7 @@ paths:
         required: true
         description: 报名记录 ID
         schema:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
       security:
       - PortalBearerAuth: []
   /me/registrations/{registrationId}/credential:
@@ -1472,7 +1472,7 @@ paths:
         required: true
         description: 报名记录 ID
         schema:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
       security:
       - PortalBearerAuth: []
   /admin/events:
@@ -1590,7 +1590,7 @@ paths:
                 code: SUCCESS
                 message: 操作成功
                 data:
-                  id: event-1002
+                  id: 01935f3a-7b2c-7abc-8def-000000000032
                   title: 人工智能与网络安全论坛
                   summary: 论坛简介
                   coverUrl: null
@@ -1691,9 +1691,9 @@ paths:
               registrationStartAt: '2027-04-01T09:00:00+08:00'
               registrationEndAt: '2027-05-19T18:00:00+08:00'
               capacity: 300
-              venueId: venue-001
+              venueId: 01935f3a-7b2c-7abc-8def-000000000041
               speakerIds:
-              - speaker-001
+              - 01935f3a-7b2c-7abc-8def-000000000051
               tags:
               - 人工智能
               - 网络安全
@@ -1761,7 +1761,7 @@ paths:
         required: true
         description: 场次 ID
         schema:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
       security:
       - AdminSessionCookie: []
     patch:
@@ -1868,7 +1868,7 @@ paths:
         required: true
         description: 场次 ID
         schema:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
       requestBody:
         required: true
         content:
@@ -1969,7 +1969,7 @@ paths:
         required: true
         description: 场次 ID
         schema:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
       security:
       - AdminSessionCookie: []
         AdminCsrfToken: []
@@ -2063,7 +2063,7 @@ paths:
         required: true
         description: 场次 ID
         schema:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
       security:
       - AdminSessionCookie: []
         AdminCsrfToken: []
@@ -2145,7 +2145,7 @@ paths:
         required: false
         description: 按场次筛选
         schema:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
       - name: status
         in: query
         required: false
@@ -2225,11 +2225,11 @@ paths:
         required: true
         description: 报名记录 ID
         schema:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
       security:
       - AdminSessionCookie: []
   /admin/check-ins:
-    description: CHECKIN_STAFF 仅访问明确授权场次的核验及记录；服务端从可信身份取得操作者。
+    description: 服务端从可信身份取得操作者。CHECKIN_STAFF 是否按具体场次授权待业务确认（D12）。
     post:
       summary: 现场核验并登记到场
       operationId: createCheckIn
@@ -2253,15 +2253,15 @@ paths:
                 code: SUCCESS
                 message: 操作成功
                 data:
-                  id: checkin-001
-                  eventId: event-1001
+                  id: 01935f3a-7b2c-7abc-8def-000000000061
+                  eventId: 01935f3a-7b2c-7abc-8def-000000000031
                   eventTitle: 人工智能与网络安全论坛
-                  registrationId: registration-001
+                  registrationId: 01935f3a-7b2c-7abc-8def-000000000021
                   credentialNo: XH202611060001
                   attendeeName: 李明
                   organization: 某科技有限公司
                   checkedInAt: '2026-11-06T14:00:00+08:00'
-                  operatorId: staff-001
+                  operatorId: 01935f3a-7b2c-7abc-8def-000000000015
                   operatorName: 现场核验员
                   inputMode: QR_SCAN
                 traceId: trace-example-001
@@ -2365,7 +2365,7 @@ paths:
             schema:
               $ref: '#/components/schemas/CheckInCreateRequest'
             example:
-              eventId: event-1001
+              eventId: 01935f3a-7b2c-7abc-8def-000000000031
               credentialCode: signed-opaque-credential-payload
               inputMode: QR_SCAN
       security:
@@ -2447,7 +2447,7 @@ paths:
         required: false
         description: 场次 ID
         schema:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
       - name: startTime
         in: query
         required: false
@@ -2692,7 +2692,7 @@ paths:
         required: true
         description: 场次 ID
         schema:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
       security:
       - AdminSessionCookie: []
   /admin/users:
@@ -2852,7 +2852,7 @@ paths:
         required: true
         description: 后台账号对应的用户 ID
         schema:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
       security:
       - AdminSessionCookie: []
   /admin/users/{userId}/roles:
@@ -2947,7 +2947,7 @@ paths:
         required: true
         description: 后台账号对应的用户 ID
         schema:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
       requestBody:
         required: true
         content:
@@ -2962,13 +2962,13 @@ paths:
       - AdminSessionCookie: []
         AdminCsrfToken: []
   /admin/users/{userId}/check-in-events:
-    description: 仅 SUPER_ADMIN 可操作。Activity 持有核验员的场次授权；授权仅在目标账号启用且持有 CHECKIN_STAFF 时生效。
+    description: 场次授权草案（D12 待确认）。如现场确认需要按场次分工，由 SUPER_ADMIN 通过 Activity 管理授权，授权仅在目标账号启用且持有 CHECKIN_STAFF 时生效。
     parameters:
     - name: userId
       in: path
       required: true
       schema:
-        type: string
+        $ref: '#/components/schemas/ResourceId'
     get:
       summary: 查询账号的核验场次授权
       operationId: getAdminUserCheckInEvents
@@ -3171,7 +3171,7 @@ components:
                 data:
                   $ref: '#/components/schemas/CheckInEventAssignments'
     AdminSessionUnauthorized:
-      description: 后台 Session 缺失、无效、已过期或登录时的权限/凭证版本已失效。
+      description: 后台 Session 缺失、无效、已过期或登录时的凭证版本已失效。
       content:
         application/problem+json:
           schema:
@@ -3467,6 +3467,10 @@ components:
             traceId: '4bf92f3577b34da6a3ce929d0e0e4736'
             timestamp: '2026-11-06T14:00:00+08:00'
   schemas:
+    ResourceId:
+      type: string
+      format: uuid
+      description: 标准小写、带连字符的 UUIDv7 资源标识
     CheckInEventAssignments:
       type: object
       required:
@@ -3476,7 +3480,7 @@ components:
           type: array
           uniqueItems: true
           items:
-            type: string
+            $ref: '#/components/schemas/ResourceId'
             minLength: 1
     ApiResponseBase:
       type: object
@@ -3595,8 +3599,8 @@ components:
       - name
       properties:
         id:
-          type: string
-          example: venue-001
+          $ref: '#/components/schemas/ResourceId'
+          example: 01935f3a-7b2c-7abc-8def-000000000041
         name:
           type: string
           example: 杭州国际博览中心
@@ -3612,8 +3616,8 @@ components:
       - name
       properties:
         id:
-          type: string
-          example: speaker-001
+          $ref: '#/components/schemas/ResourceId'
+          example: 01935f3a-7b2c-7abc-8def-000000000051
         name:
           type: string
           example: 张教授
@@ -3684,8 +3688,8 @@ components:
       - registrationStatus
       properties:
         id:
-          type: string
-          example: event-1001
+          $ref: '#/components/schemas/ResourceId'
+          example: 01935f3a-7b2c-7abc-8def-000000000031
         title:
           type: string
           example: 人工智能与网络安全论坛
@@ -3792,8 +3796,8 @@ components:
       - name
       properties:
         id:
-          type: string
-          example: speaker-001
+          $ref: '#/components/schemas/ResourceId'
+          example: 01935f3a-7b2c-7abc-8def-000000000051
         name:
           type: string
           example: 张教授
@@ -3824,7 +3828,7 @@ components:
           eventIds:
             type: array
             items:
-              type: string
+              $ref: '#/components/schemas/ResourceId'
           eventTitles:
             type: array
             items:
@@ -3848,8 +3852,8 @@ components:
       - name
       properties:
         id:
-          type: string
-          example: venue-001
+          $ref: '#/components/schemas/ResourceId'
+          example: 01935f3a-7b2c-7abc-8def-000000000041
         name:
           type: string
           example: 主会场
@@ -3911,8 +3915,8 @@ components:
       - maskedPhone
       properties:
         id:
-          type: string
-          example: user-001
+          $ref: '#/components/schemas/ResourceId'
+          example: 01935f3a-7b2c-7abc-8def-000000000011
         maskedPhone:
           type: string
           description: 脱敏后的当前用户手机号。
@@ -4082,10 +4086,10 @@ components:
       - registeredAt
       properties:
         id:
-          type: string
-          example: registration-001
+          $ref: '#/components/schemas/ResourceId'
+          example: 01935f3a-7b2c-7abc-8def-000000000021
         eventId:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
         eventTitle:
           type: string
         status:
@@ -4147,9 +4151,9 @@ components:
       - credential
       properties:
         registrationId:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
         eventId:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
         credential:
           $ref: '#/components/schemas/Credential'
     EventCreateRequest:
@@ -4203,6 +4207,7 @@ components:
           type:
           - string
           - 'null'
+          format: uuid
         venueName:
           type:
           - string
@@ -4215,7 +4220,7 @@ components:
         speakerIds:
           type: array
           items:
-            type: string
+            $ref: '#/components/schemas/ResourceId'
         organizer:
           type:
           - string
@@ -4270,6 +4275,7 @@ components:
           type:
           - string
           - 'null'
+          format: uuid
         venueName:
           type:
           - string
@@ -4281,7 +4287,7 @@ components:
         speakerIds:
           type: array
           items:
-            type: string
+            $ref: '#/components/schemas/ResourceId'
         organizer:
           type:
           - string
@@ -4314,7 +4320,7 @@ components:
       - inputMode
       properties:
         eventId:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
         credentialCode:
           type: string
           description: 二维码载荷或人工输入的凭证编号
@@ -4334,13 +4340,13 @@ components:
       - operatorId
       properties:
         id:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
         eventId:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
         eventTitle:
           type: string
         registrationId:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
         credentialNo:
           type: string
         attendeeName:
@@ -4353,7 +4359,7 @@ components:
           type: string
           format: date-time
         operatorId:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
         operatorName:
           type:
           - string
@@ -4385,7 +4391,7 @@ components:
       - roleCodes
       properties:
         id:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
         account:
           type: string
         displayName:
@@ -4553,7 +4559,7 @@ components:
       - checkInRate
       properties:
         eventId:
-          type: string
+          $ref: '#/components/schemas/ResourceId'
         eventTitle:
           type: string
         capacity:

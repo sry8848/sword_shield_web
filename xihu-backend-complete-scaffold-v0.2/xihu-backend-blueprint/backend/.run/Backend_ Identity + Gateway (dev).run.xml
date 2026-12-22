@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Backend: Identity + Gateway (dev)" type="CompoundRunConfigurationType">
+    <toRun name="Identity (dev)" type="SpringBootApplicationConfigurationType" />
+    <toRun name="Gateway (dev)" type="SpringBootApplicationConfigurationType" />
+    <method v="2" />
+  </configuration>
+</component>

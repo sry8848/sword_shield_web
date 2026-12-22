@@ -664,7 +664,7 @@ export interface paths {
             query?: never;
             header?: never;
             path: {
-                userId: string;
+                userId: components["schemas"]["ResourceId"];
             };
             cookie?: never;
         };
@@ -720,8 +720,13 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * Format: uuid
+         * @description 标准小写、带连字符的 UUIDv7 资源标识
+         */
+        ResourceId: string;
         CheckInEventAssignments: {
-            eventIds: string[];
+            eventIds: components["schemas"]["ResourceId"][];
         };
         ApiResponseBase: {
             /** @example SUCCESS */
@@ -782,16 +787,16 @@ export interface components {
             totalPages: number;
         };
         VenueBrief: {
-            /** @example venue-001 */
-            id: string;
+            /** @example 01935f3a-7b2c-7abc-8def-000000000041 */
+            id: components["schemas"]["ResourceId"];
             /** @example 杭州国际博览中心 */
             name: string;
             /** @example 杭州市萧山区钱江世纪城 */
             address?: string | null;
         };
         SpeakerBrief: {
-            /** @example speaker-001 */
-            id: string;
+            /** @example 01935f3a-7b2c-7abc-8def-000000000051 */
+            id: components["schemas"]["ResourceId"];
             /** @example 张教授 */
             name: string;
             /** @example 教授 */
@@ -820,8 +825,8 @@ export interface components {
             officialWebsite?: string | null;
         };
         EventSummary: {
-            /** @example event-1001 */
-            id: string;
+            /** @example 01935f3a-7b2c-7abc-8def-000000000031 */
+            id: components["schemas"]["ResourceId"];
             /** @example 人工智能与网络安全论坛 */
             title: string;
             /** @example 论坛简介 */
@@ -867,8 +872,8 @@ export interface components {
             pageInfo: components["schemas"]["PageInfo"];
         };
         SpeakerSummary: {
-            /** @example speaker-001 */
-            id: string;
+            /** @example 01935f3a-7b2c-7abc-8def-000000000051 */
+            id: components["schemas"]["ResourceId"];
             /** @example 张教授 */
             name: string;
             /** @example 教授 */
@@ -880,7 +885,7 @@ export interface components {
         };
         SpeakerDetail: components["schemas"]["SpeakerSummary"] & {
             bio?: string | null;
-            eventIds?: string[];
+            eventIds?: components["schemas"]["ResourceId"][];
             eventTitles?: string[];
         };
         SpeakerPageData: {
@@ -888,8 +893,8 @@ export interface components {
             pageInfo: components["schemas"]["PageInfo"];
         };
         VenueSummary: {
-            /** @example venue-001 */
-            id: string;
+            /** @example 01935f3a-7b2c-7abc-8def-000000000041 */
+            id: components["schemas"]["ResourceId"];
             /** @example 主会场 */
             name: string;
             address?: string | null;
@@ -910,8 +915,8 @@ export interface components {
             featuredEvents: components["schemas"]["EventSummary"][];
         };
         UserProfile: {
-            /** @example user-001 */
-            id: string;
+            /** @example 01935f3a-7b2c-7abc-8def-000000000011 */
+            id: components["schemas"]["ResourceId"];
             /**
              * @description 脱敏后的当前用户手机号。
              * @example 138****0000
@@ -984,9 +989,9 @@ export interface components {
             validUntil?: string | null;
         };
         RegistrationSummary: {
-            /** @example registration-001 */
-            id: string;
-            eventId: string;
+            /** @example 01935f3a-7b2c-7abc-8def-000000000021 */
+            id: components["schemas"]["ResourceId"];
+            eventId: components["schemas"]["ResourceId"];
             eventTitle: string;
             /** @enum {string} */
             status: "REGISTERED" | "CHECKED_IN" | "CANCELLED";
@@ -1009,8 +1014,8 @@ export interface components {
             pageInfo: components["schemas"]["PageInfo"];
         };
         CredentialData: {
-            registrationId: string;
-            eventId: string;
+            registrationId: components["schemas"]["ResourceId"];
+            eventId: components["schemas"]["ResourceId"];
             credential: components["schemas"]["Credential"];
         };
         EventCreateRequest: {
@@ -1029,11 +1034,12 @@ export interface components {
             registrationEndAt?: string | null;
             /** @description null 表示不限额；是否启用名额限制待确认 */
             capacity?: number | null;
+            /** Format: uuid */
             venueId?: string | null;
             /** @description 如暂不使用独立会场数据，可直接填写名称 */
             venueName?: string | null;
             address?: string | null;
-            speakerIds?: string[];
+            speakerIds?: components["schemas"]["ResourceId"][];
             organizer?: string | null;
             tags?: string[];
         };
@@ -1052,10 +1058,11 @@ export interface components {
             /** Format: date-time */
             registrationEndAt?: string | null;
             capacity?: number | null;
+            /** Format: uuid */
             venueId?: string | null;
             venueName?: string | null;
             address?: string | null;
-            speakerIds?: string[];
+            speakerIds?: components["schemas"]["ResourceId"][];
             organizer?: string | null;
             tags?: string[];
         };
@@ -1064,23 +1071,23 @@ export interface components {
             roles: ("SUPER_ADMIN" | "EVENT_OPERATOR" | "CHECKIN_STAFF")[];
         };
         CheckInCreateRequest: {
-            eventId: string;
+            eventId: components["schemas"]["ResourceId"];
             /** @description 二维码载荷或人工输入的凭证编号 */
             credentialCode: string;
             /** @enum {string} */
             inputMode: "QR_SCAN" | "MANUAL_INPUT";
         };
         CheckInRecord: {
-            id: string;
-            eventId: string;
+            id: components["schemas"]["ResourceId"];
+            eventId: components["schemas"]["ResourceId"];
             eventTitle?: string;
-            registrationId: string;
+            registrationId: components["schemas"]["ResourceId"];
             credentialNo: string;
             attendeeName?: string;
             organization?: string | null;
             /** Format: date-time */
             checkedInAt: string;
-            operatorId: string;
+            operatorId: components["schemas"]["ResourceId"];
             operatorName?: string | null;
             /** @enum {string} */
             inputMode?: "QR_SCAN" | "MANUAL_INPUT";
@@ -1090,7 +1097,7 @@ export interface components {
             pageInfo: components["schemas"]["PageInfo"];
         };
         StaffUserSummary: {
-            id: string;
+            id: components["schemas"]["ResourceId"];
             account: string;
             displayName: string;
             /** @description 建议脱敏返回 */
@@ -1149,7 +1156,7 @@ export interface components {
             generatedAt?: string;
         };
         EventStatistics: {
-            eventId: string;
+            eventId: components["schemas"]["ResourceId"];
             eventTitle: string;
             capacity?: number | null;
             registrationCount: number;
@@ -1175,7 +1182,7 @@ export interface components {
                 };
             };
         };
-        /** @description 后台 Session 缺失、无效、已过期或登录时的权限/凭证版本已失效。 */
+        /** @description 后台 Session 缺失、无效、已过期或登录时的凭证版本已失效。 */
         AdminSessionUnauthorized: {
             headers: {
                 [name: string]: unknown;
@@ -1486,7 +1493,7 @@ export interface operations {
                      *         "tokenType": "Bearer",
                      *         "expiresIn": 600,
                      *         "user": {
-                     *           "id": "user-001",
+                     *           "id": "01935f3a-7b2c-7abc-8def-000000000011",
                      *           "maskedPhone": "138****0000"
                      *         }
                      *       },
@@ -2188,7 +2195,7 @@ export interface operations {
                 /** @description 按活动日期筛选，使用大会当地日期 */
                 date?: string;
                 /** @description 按会场筛选 */
-                venueId?: string;
+                venueId?: components["schemas"]["ResourceId"];
             };
             header?: never;
             path?: never;
@@ -2255,7 +2262,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description 场次 ID */
-                eventId: string;
+                eventId: components["schemas"]["ResourceId"];
             };
             cookie?: never;
         };
@@ -2324,7 +2331,7 @@ export interface operations {
                 /** @description 嘉宾姓名或机构关键词 */
                 keyword?: string;
                 /** @description 筛选参与指定场次的嘉宾 */
-                eventId?: string;
+                eventId?: components["schemas"]["ResourceId"];
             };
             header?: never;
             path?: never;
@@ -2391,7 +2398,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description 嘉宾 ID */
-                speakerId: string;
+                speakerId: components["schemas"]["ResourceId"];
             };
             cookie?: never;
         };
@@ -2523,7 +2530,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description 会场 ID */
-                venueId: string;
+                venueId: components["schemas"]["ResourceId"];
             };
             cookie?: never;
         };
@@ -2588,7 +2595,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description 场次 ID */
-                eventId: string;
+                eventId: components["schemas"]["ResourceId"];
             };
             cookie?: never;
         };
@@ -2618,8 +2625,8 @@ export interface operations {
                      *       "code": "SUCCESS",
                      *       "message": "操作成功",
                      *       "data": {
-                     *         "id": "registration-001",
-                     *         "eventId": "event-1001",
+                     *         "id": "01935f3a-7b2c-7abc-8def-000000000021",
+                     *         "eventId": "01935f3a-7b2c-7abc-8def-000000000031",
                      *         "eventTitle": "人工智能与网络安全论坛",
                      *         "status": "REGISTERED",
                      *         "registeredAt": "2026-11-06T14:00:00+08:00",
@@ -2804,7 +2811,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description 报名记录 ID */
-                registrationId: string;
+                registrationId: components["schemas"]["ResourceId"];
             };
             cookie?: never;
         };
@@ -2890,7 +2897,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description 报名记录 ID */
-                registrationId: string;
+                registrationId: components["schemas"]["ResourceId"];
             };
             cookie?: never;
         };
@@ -3063,9 +3070,9 @@ export interface operations {
                  *       "registrationStartAt": "2027-04-01T09:00:00+08:00",
                  *       "registrationEndAt": "2027-05-19T18:00:00+08:00",
                  *       "capacity": 300,
-                 *       "venueId": "venue-001",
+                 *       "venueId": "01935f3a-7b2c-7abc-8def-000000000041",
                  *       "speakerIds": [
-                 *         "speaker-001"
+                 *         "01935f3a-7b2c-7abc-8def-000000000051"
                  *       ],
                  *       "tags": [
                  *         "人工智能",
@@ -3088,7 +3095,7 @@ export interface operations {
                      *       "code": "SUCCESS",
                      *       "message": "操作成功",
                      *       "data": {
-                     *         "id": "event-1002",
+                     *         "id": "01935f3a-7b2c-7abc-8def-000000000032",
                      *         "title": "人工智能与网络安全论坛",
                      *         "summary": "论坛简介",
                      *         "coverUrl": null,
@@ -3211,7 +3218,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description 场次 ID */
-                eventId: string;
+                eventId: components["schemas"]["ResourceId"];
             };
             cookie?: never;
         };
@@ -3279,7 +3286,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description 场次 ID */
-                eventId: string;
+                eventId: components["schemas"]["ResourceId"];
             };
             cookie?: never;
         };
@@ -3417,7 +3424,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description 场次 ID */
-                eventId: string;
+                eventId: components["schemas"]["ResourceId"];
             };
             cookie?: never;
         };
@@ -3525,7 +3532,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description 场次 ID */
-                eventId: string;
+                eventId: components["schemas"]["ResourceId"];
             };
             cookie?: never;
         };
@@ -3635,7 +3642,7 @@ export interface operations {
                 /** @description 每页数量 */
                 pageSize?: number;
                 /** @description 按场次筛选 */
-                eventId?: string;
+                eventId?: components["schemas"]["ResourceId"];
                 /** @description 报名状态 */
                 status?: "REGISTERED" | "CHECKED_IN" | "CANCELLED";
                 /** @description 按姓名、手机号或凭证编号搜索 */
@@ -3709,7 +3716,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description 报名记录 ID */
-                registrationId: string;
+                registrationId: components["schemas"]["ResourceId"];
             };
             cookie?: never;
         };
@@ -3779,7 +3786,7 @@ export interface operations {
                 /** @description 每页数量 */
                 pageSize?: number;
                 /** @description 场次 ID */
-                eventId?: string;
+                eventId?: components["schemas"]["ResourceId"];
                 /** @description 核验开始时间 */
                 startTime?: string;
                 /** @description 核验结束时间 */
@@ -3858,7 +3865,7 @@ export interface operations {
             content: {
                 /**
                  * @example {
-                 *       "eventId": "event-1001",
+                 *       "eventId": "01935f3a-7b2c-7abc-8def-000000000031",
                  *       "credentialCode": "signed-opaque-credential-payload",
                  *       "inputMode": "QR_SCAN"
                  *     }
@@ -3878,15 +3885,15 @@ export interface operations {
                      *       "code": "SUCCESS",
                      *       "message": "操作成功",
                      *       "data": {
-                     *         "id": "checkin-001",
-                     *         "eventId": "event-1001",
+                     *         "id": "01935f3a-7b2c-7abc-8def-000000000061",
+                     *         "eventId": "01935f3a-7b2c-7abc-8def-000000000031",
                      *         "eventTitle": "人工智能与网络安全论坛",
-                     *         "registrationId": "registration-001",
+                     *         "registrationId": "01935f3a-7b2c-7abc-8def-000000000021",
                      *         "credentialNo": "XH202611060001",
                      *         "attendeeName": "李明",
                      *         "organization": "某科技有限公司",
                      *         "checkedInAt": "2026-11-06T14:00:00+08:00",
-                     *         "operatorId": "staff-001",
+                     *         "operatorId": "01935f3a-7b2c-7abc-8def-000000000015",
                      *         "operatorName": "现场核验员",
                      *         "inputMode": "QR_SCAN"
                      *       },
@@ -4135,7 +4142,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description 场次 ID */
-                eventId: string;
+                eventId: components["schemas"]["ResourceId"];
             };
             cookie?: never;
         };
@@ -4279,7 +4286,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description 后台账号对应的用户 ID */
-                userId: string;
+                userId: components["schemas"]["ResourceId"];
             };
             cookie?: never;
         };
@@ -4347,7 +4354,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @description 后台账号对应的用户 ID */
-                userId: string;
+                userId: components["schemas"]["ResourceId"];
             };
             cookie?: never;
         };
@@ -4467,7 +4474,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                userId: string;
+                userId: components["schemas"]["ResourceId"];
             };
             cookie?: never;
         };
@@ -4493,7 +4500,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                userId: string;
+                userId: components["schemas"]["ResourceId"];
             };
             cookie?: never;
         };

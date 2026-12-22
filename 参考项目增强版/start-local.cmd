@@ -20,7 +20,7 @@ rem 4. Start the business services, then the gateway and the frontend.
 set "REDIS_URL=redis://127.0.0.1:16379"
 rem Dubbo services can select the same automatic port when started together.
 set "DUBBO_PORT=20890"
-for %%m in (user activity content interaction file admin ai payment gateway) do (
+for %%m in (identity activity content interaction file ai payment gateway) do (
     set /a DUBBO_PORT+=1 >nul
     start "sword-shield-%%m" /D "sword-shield-%%m" cmd /k "mvn.cmd spring-boot:run"
 )
