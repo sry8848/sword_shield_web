@@ -8,8 +8,8 @@
 
 - [参考项目增强版](参考项目增强版/sword_shield_web/)是独立开发仓库。前端在 `sword-shield-web-ui/`，网关在 `sword-shield-gateway/`，认证服务在 `sword-shield-identity/`，后端公共代码在 `sword-shield-common/`。
 - 增强版自行维护[浏览器契约](https://github.com/Hanako-777/sword-shield-web/blob/main/openapi/openapi.yaml)和[网关内部契约](https://github.com/Hanako-777/sword-shield-web/blob/main/openapi/internal.yaml)。[骨架 OpenAPI](xihu-jian-frontend/openapi/)仅供历史对照。
-- 登录鉴权见[设计笔记](docs/设计/登录设计/登录鉴权设计_2026-12-23_12-35.md)和[开发计划](docs/需求/登录与会话模块/登录鉴权开发计划_2026-12-23_12-35.md)。
-- 全局异常处理见[全局异常处理设计](docs/设计/全局异常处理设计/全局异常处理设计_2026-12-22_23-48.md)。
+- 登录鉴权见[设计笔记](docs/设计/登录设计/登录鉴权设计_2026-12-23_16-42.md)和[开发计划](docs/需求/登录与会话模块/登录鉴权开发计划_2026-12-23_16-42.md)。
+- 全局异常处理见[全局异常处理设计](docs/设计/全局异常处理设计/全局异常处理设计_2026-12-23_16-42.md)。
 
 ## 当前生效的异常与契约状态（以此为准，旧文档中的 ProblemDetail / Response 壳已废除）
 
@@ -17,7 +17,7 @@
 - **表单校验**：返 `400 VALIDATION_FAILED`，顶层 `message` 放第一条提示，`errors` 为扁平 `Map<String, String>`；禁止再引入 `FieldIssue` 或 `REQUIRED/INVALID` 分类。
 - **错误码准入**：只弹提示的一律复用通用大类码（如 409 `CONFLICT`、422 `UNPROCESSABLE_ENTITY`），只有程序要写 `if` 分支才新增专属码。
 - **内部 Dubbo RPC**：统一返 `RpcResult<T>`（`sword-shield-api`），由 `RpcExceptionFilter` 自动收口，消费方用 `RpcResults.unwrap/checkError` 拆箱。
-- **唯一真源**：完整设计见 [全局异常处理设计](docs/设计/全局异常处理设计/全局异常处理设计_2026-12-22_23-48.md)，接口契约以 `参考项目增强版/sword_shield_web/openapi/openapi.yaml` 为准。骨架规范（`02`/`06`）与现有业务 Service 里残留的旧 `BAD_REQUEST` 写法均属历史遗留，**不得模仿**。
+- **唯一真源**：完整设计见 [全局异常处理设计](docs/设计/全局异常处理设计/全局异常处理设计_2026-12-23_16-42.md)，接口契约以 `参考项目增强版/sword_shield_web/openapi/openapi.yaml` 为准。骨架规范（`02`/`06`）与现有业务 Service 里残留的旧 `BAD_REQUEST` 写法均属历史遗留，**不得模仿**。
 
 ## 接口设计原则
 
